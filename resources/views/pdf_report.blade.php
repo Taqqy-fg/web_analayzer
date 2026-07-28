@@ -32,8 +32,8 @@
         .grade-D { color: #f97316; } .grade-E, .grade-F { color: #ef4444; }
         
         /* Security Styles */
-        .sec-clean { color: #10b981; font-weight: bold; font-size: 20px; }
-        .sec-danger { color: #ef4444; font-weight: bold; font-size: 20px; }
+        .sec-clean { color: #10b981; font-weight: bold; font-size: 18px; }
+        .sec-danger { color: #ef4444; font-weight: bold; font-size: 18px; }
         
         /* Web Vitals Table */
         .vitals-table { width: 100%; border-collapse: collapse; margin-top: 5px; }
@@ -55,7 +55,6 @@
 <body>
 
     @php
-        // Decode JSON Lighthouse untuk mengambil data ekstra di PDF
         $lh = json_decode($scan->raw_json_lighthouse, true);
         $audits = $lh['lighthouseResult']['audits'] ?? [];
         $categories = $lh['lighthouseResult']['categories'] ?? [];
@@ -65,7 +64,6 @@
         $speedIndex = $audits['speed-index']['displayValue'] ?? '-';
         $totalSize = $audits['total-byte-weight']['displayValue'] ?? 'N/A';
         
-        // Menyaring Top Issues
         $topIssues = [];
         if (!empty($audits)) {
             foreach ($audits as $key => $audit) {
@@ -75,7 +73,7 @@
                             'title' => $audit['title'],
                             'value' => $audit['displayValue'],
                             'score' => $audit['score'],
-                            'impact' => $audit['score'] < 0.5 ? 'High' : 'Med-Low',
+                            'impact' => $audit['score'] < 0.5 ? 'HIGH' : 'MED-LOW',
                             'badge_class' => $audit['score'] < 0.5 ? 'bg-high' : 'bg-med'
                         ];
                     }
@@ -120,9 +118,9 @@
                 <div style="font-size: 11px; color: #166534; font-weight: bold; text-transform: uppercase;">Status VirusTotal</div>
                 <div style="margin: 25px 0;">
                     @if($scan->security_status == 'clean')
-                        <span class="sec-clean">✅ CLEAN / AMAN</span>
+                        <span class="sec-clean"> AMAN / CLEAN </span>
                     @else
-                        <span class="sec-danger">⚠️ {{ strtoupper($scan->security_status) }}</span>
+                        <span class="sec-danger"> BERBAHAYA </span>
                     @endif
                 </div>
                 <div style="font-size: 12px; color: #334155;">
@@ -152,11 +150,11 @@
         </tbody>
     </table>
 
-    <!-- Speed Timestamps -->
+    <!-- Speed Timestamps (Bebas Emoji) -->
     <table class="w-full" style="background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; border-radius: 4px; font-size: 11px;">
         <tr>
-            <td width="50%" align="center">⏱️ First Contentful Paint: <strong>{{ $fcp }}</strong></td>
-            <td width="50%" align="center">⚡ Speed Index: <strong>{{ $speedIndex }}</strong></td>
+            <td width="50%" align="center"><strong>First Contentful Paint:</strong> {{ $fcp }}</td>
+            <td width="50%" align="center"><strong>Speed Index:</strong> {{ $speedIndex }}</td>
         </tr>
     </table>
 
@@ -181,7 +179,7 @@
             @empty
                 <tr>
                     <td colspan="3" align="center" style="padding: 15px; color: #10b981; font-weight: bold;">
-                        🎉 Tidak ditemukan masalah performa berimpak tinggi pada website ini!
+                        [ AMAN ] Tidak ditemukan masalah performa berimpak tinggi pada website ini!
                     </td>
                 </tr>
             @endforelse

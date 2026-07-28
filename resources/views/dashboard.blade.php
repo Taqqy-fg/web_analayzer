@@ -12,19 +12,29 @@
         <h1 class="text-3xl font-bold text-center text-blue-600 mb-2">Web Analyzer</h1>
         <p class="text-center text-gray-500 mb-6">Masukkan URL website untuk menganalisis Performa & Keamanan</p>
 
-        <!-- Form Input -->
-        <form action="{{ route('scan.analyze') }}" method="POST" class="space-y-4">
+        <!-- Form Input (Ditambahkan ID analyzeForm) -->
+        <form id="analyzeForm" action="{{ route('scan.analyze') }}" method="POST" class="space-y-4">
             @csrf
             <div>
                 <input type="url" name="url" placeholder="https://contoh.com" required
-                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm">
                 @error('url')
                     <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                 @enderror
             </div>
-            <button type="submit" 
-                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-200">
-                🔍 Analisis Sekarang
+            
+            <!-- Tombol Submit (Ditambahkan ID dan Spinner SVG) -->
+            <button type="submit" id="submitBtn" 
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg shadow transition duration-200 flex items-center justify-center space-x-2">
+                <span id="btnIcon">🔍</span>
+                
+                <!-- Spinner Loading (Sembunyi secara default) -->
+                <svg id="btnSpinner" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+
+                <span id="btnText">Analisis Sekarang</span>
             </button>
         </form>
 
@@ -33,22 +43,63 @@
             <h2 class="text-lg font-semibold mb-3 border-b pb-2">Riwayat Analisis Terakhir</h2>
             <ul class="divide-y divide-gray-200">
                 @forelse($scans as $scan)
-                    <li class="py-3 flex justify-between items-center">
+                    @php
+                        // Pewarnaan Badge Grade di Riwayat
+                        $badgeColors = [
+                            'A' => 'bg-emerald-100 text-emerald-800 border border-emerald-300',
+                            'B' => 'bg-blue-100 text-blue-800 border border-blue-300',
+                            'C' => 'bg-amber-100 text-amber-800 border border-amber-300',
+                            'D' => 'bg-orange-100 text-orange-800 border border-orange-300',
+                            'E' => 'bg-red-100 text-red-800 border border-red-300',
+                            'F' => 'bg-red-200 text-red-900 border border-red-400',
+                        ];
+                        $badgeColor = $badgeColors[$scan->gtmetrix_grade] ?? 'bg-gray-200 text-gray-800';
+                    @endphp
+                    <li class="py-3 flex justify-between items-center hover:bg-gray-50 px-2 rounded transition">
                         <div>
                             <p class="font-medium text-gray-800">{{ $scan->domain_name }}</p>
                             <p class="text-xs text-gray-400">{{ $scan->created_at->diffForHumans() }}</p>
                         </div>
-                        <div class="flex items-center space-x-2">
-                            <span class="px-2.5 py-1 text-xs font-bold rounded bg-gray-200">Grade: {{ $scan->gtmetrix_grade ?? '-' }}</span>
-                            <a href="{{ route('scan.show', $scan->id) }}" class="text-blue-600 hover:underline text-sm">Lihat Detail &rarr;</a>
+                        <div class="flex items-center space-x-3">
+                            <span class="px-2.5 py-1 text-xs font-extrabold rounded {{ $badgeColor }}">
+                                Grade: {{ $scan->gtmetrix_grade ?? '-' }}
+                            </span>
+                            <a href="{{ route('scan.show', $scan->id) }}" class="text-blue-600 hover:text-blue-800 font-medium text-sm flex items-center gap-1">
+                                <span>Detail</span> &rarr;
+                            </a>
                         </div>
                     </li>
                 @empty
-                    <p class="text-sm text-gray-400 text-center py-4">Belum ada analisis yang dilakukan.</p>
+                    <!-- Diperbaiki: Dibungkus dengan <li> agar valid sesuai standar W3C -->
+                    <li class="py-6 text-center">
+                        <p class="text-sm text-gray-400">Belum ada analisis yang dilakukan.</p>
+                    </li>
                 @endforelse
             </ul>
         </div>
     </div>
+
+    <!-- Script Kontrol Spinner & Anti-Double Click -->
+    <script>
+        document.getElementById('analyzeForm').addEventListener('submit', function() {
+            const btn = document.getElementById('submitBtn');
+            const icon = document.getElementById('btnIcon');
+            const spinner = document.getElementById('btnSpinner');
+            const text = document.getElementById('btnText');
+
+            // Nonaktifkan tombol
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+            btn.classList.remove('hover:bg-blue-700');
+
+            // Ubah ikon ke spinner loading
+            icon.classList.add('hidden');
+            spinner.classList.remove('hidden');
+
+            // Ubah teks tombol
+            text.innerText = 'Sedang Menganalisis...';
+        });
+    </script>
 
 </body>
 </html>
