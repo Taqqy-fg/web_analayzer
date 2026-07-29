@@ -7,49 +7,52 @@
         @page { margin: 30px; }
         body { font-family: 'Helvetica', 'Arial', sans-serif; color: #1e293b; margin: 0; padding: 0; font-size: 12px; }
         
-        /* Header styling */
-        .header { background-color: #1e40af; color: #ffffff; padding: 20px; text-align: center; border-radius: 6px; margin-bottom: 20px; }
-        .header h1 { margin: 0; font-size: 20px; text-transform: uppercase; letter-spacing: 1px; }
-        .header p { margin: 5px 0 0 0; font-size: 11px; opacity: 0.85; }
+        /* Header Laporan */
+        .header { background-color: #1e40af; color: #ffffff; padding: 18px; text-align: center; border-radius: 4px; margin-bottom: 20px; }
+        .header h1 { margin: 0; font-size: 18px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+        .header p { margin: 5px 0 0 0; font-size: 11px; color: #e0e7ff; }
         
-        /* Table Layouts */
-        .w-full { width: 100%; border-collapse: collapse; }
+        .w-full { width: 100%; }
         .mb-4 { margin-bottom: 15px; }
         
-        /* Info Meta */
-        .meta-table td { padding: 6px 0; font-size: 12px; border-bottom: 1px dashed #cbd5e1; }
-        
         /* Section Title */
-        .section-title { font-size: 14px; font-weight: bold; color: #1e40af; border-bottom: 2px solid #1e40af; padding-bottom: 5px; margin-top: 20px; margin-bottom: 12px; text-transform: uppercase; }
+        .section-title { font-size: 13px; font-weight: bold; color: #1e40af; border-bottom: 2px solid #1e40af; padding-bottom: 5px; margin-top: 20px; margin-bottom: 10px; text-transform: uppercase; }
         
-        /* Cards using Tables */
+        /* Tabel Informasi Tanpa Border (Clean Layout) */
+        .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+        .meta-table td { padding: 6px 4px; font-size: 12px; color: #334155; }
+        
+        /* Tabel Cards Grade & VirusTotal */
         .card-table { width: 100%; border-collapse: separate; border-spacing: 10px; margin-left: -10px; margin-right: -10px; }
-        .card { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; text-align: center; vertical-align: middle; }
+        .card { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 15px; text-align: center; vertical-align: middle; }
         
-        /* Grade Styles */
-        .grade-box { font-size: 48px; font-weight: bold; margin: 10px 0; }
+        .grade-box { font-size: 44px; font-weight: bold; margin: 8px 0; }
         .grade-A { color: #10b981; } .grade-B { color: #3b82f6; } .grade-C { color: #f59e0b; }
         .grade-D { color: #f97316; } .grade-E, .grade-F { color: #ef4444; }
         
-        /* Security Styles */
-        .sec-clean { color: #10b981; font-weight: bold; font-size: 18px; }
-        .sec-danger { color: #ef4444; font-weight: bold; font-size: 18px; }
+        .sec-clean { color: #10b981; font-weight: bold; font-size: 16px; }
+        .sec-danger { color: #ef4444; font-weight: bold; font-size: 16px; }
         
-        /* Web Vitals Table */
-        .vitals-table { width: 100%; border-collapse: collapse; margin-top: 5px; }
-        .vitals-table th { background-color: #f1f5f9; color: #475569; padding: 10px; font-size: 11px; border: 1px solid #cbd5e1; text-transform: uppercase; }
-        .vitals-table td { padding: 12px; font-size: 16px; text-align: center; border: 1px solid #cbd5e1; font-weight: bold; }
+        /* Tabel Standar Bawaan Word (Solid Crisp Borders) */
+        .word-table { width: 100%; border-collapse: collapse; border: 1px solid #94a3b8; margin-bottom: 15px; }
+        .word-table th { background-color: #f1f5f9; color: #1e293b; font-size: 11px; font-weight: bold; text-transform: uppercase; border: 1px solid #94a3b8; padding: 8px 10px; text-align: left; }
+        .word-table td { border: 1px solid #cbd5e1; padding: 8px 10px; font-size: 11px; color: #334155; }
         
-        /* Top Issues Table */
-        .issues-table { width: 100%; border-collapse: collapse; margin-top: 5px; }
-        .issues-table th { background-color: #f8fafc; text-align: left; padding: 8px; font-size: 11px; border-bottom: 2px solid #cbd5e1; color: #64748b; }
-        .issues-table td { padding: 8px; border-bottom: 1px solid #e2e8f0; font-size: 11px; }
+        /* Khusus Web Vitals (Center Text) */
+        .vitals-td { text-align: center; font-size: 15px; font-weight: bold; }
         
-        .badge { padding: 3px 6px; border-radius: 4px; font-size: 9px; font-weight: bold; color: #fff; text-transform: uppercase; }
+        /* Badge Impact */
+        .badge { padding: 3px 6px; border-radius: 3px; font-size: 9px; font-weight: bold; color: #fff; text-transform: uppercase; }
         .bg-high { background-color: #ef4444; }
         .bg-med { background-color: #f59e0b; }
         
-        .footer { margin-top: 30px; text-align: center; font-size: 10px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+        /* Tabel Kesimpulan / Summary Box */
+        .summary-table { width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; background-color: #f8fafc; margin-top: 5px; }
+        .summary-table td { padding: 12px 14px; font-size: 11px; color: #334155; line-height: 1.6; border: 1px solid #cbd5e1; }
+        .summary-title { font-weight: bold; color: #1e293b; font-size: 12px; margin-bottom: 4px; }
+        
+        /* Footer */
+        .footer { margin-top: 25px; text-align: center; font-size: 10px; color: #64748b; border-top: 1px solid #cbd5e1; padding-top: 10px; }
     </style>
 </head>
 <body>
@@ -83,17 +86,39 @@
         $topIssues = array_slice($topIssues, 0, 5);
         
         $gradeClass = 'grade-' . ($scan->gtmetrix_grade ?? 'F');
+
+        // --- LOGIKA KESIMPULAN OTOMATIS (SUMMARY) ---
+        // 1. Status Keamanan
+        if ($scan->security_status == 'clean') {
+            $secSummary = "Website terverifikasi AMAN dari ancaman malware dan phising berdasarkan pemindaian VirusTotal.";
+        } else {
+            $secSummary = "PERINGATAN KEAMANAN: Website terdeteksi BERBAHAYA atau memiliki indikasi aktivitas mencurigakan (" . ($scan->malicious_count ?? 0) . " deteksi). Segera lakukan audit keamanan mendalam.";
+        }
+
+        // 2. Status Performa & Rekomendasi
+        $perfScore = $scan->performance_score ?? 0;
+        if ($perfScore >= 80 && in_array($scan->gtmetrix_grade, ['A', 'B'])) {
+            $perfSummary = "Performa website secara keseluruhan SANGAT BAIK (Grade " . ($scan->gtmetrix_grade ?? '-') . " / Skor " . $perfScore . "%). Waktu muat halaman cepat dan memenuhi standar kenyamanan pengguna.";
+            $recSummary = "Pertahankan konfigurasi server dan teknik kompresi aset saat ini. Lakukan pemantauan rutin untuk menjaga stabilitas kecepatan halaman.";
+        } elseif ($perfScore >= 50) {
+            $perfSummary = "Performa website berada pada tingkat CUKUP / SEDANG (Grade " . ($scan->gtmetrix_grade ?? '-') . " / Skor " . $perfScore . "%), namun masih terdapat penundaan muat (latency) yang dapat mempengaruhi kenyamanan pengunjung.";
+            $recSummary = "Disarankan untuk memprioritaskan perbaikan pada daftar 'Top Issues' di atas, khususnya optimasi ukuran aset gambar, pengurangan skrip JavaScript yang tidak terpakai, dan peningkatan waktu respons server.";
+        } else {
+            $perfSummary = "Performa website tergolong KURANG OPTIMAL / LAMBAT (Grade " . ($scan->gtmetrix_grade ?? '-') . " / Skor " . $perfScore . "%). Halaman membutuhkan waktu yang signifikan untuk dimuat sepenuhnya.";
+            $recSummary = "Dibutuhkan optimasi menyeluruh (revamp performa), mencakup kompresi file media, penataan ulang skrip JavaScript/CSS, penerapan caching modern/CDN, serta evaluasi kapabilitas hosting/server.";
+        }
     @endphp
 
+    <!-- Header Laporan -->
     <div class="header">
         <h1>Laporan Hasil Analisis Performa Web</h1>
-        <p>Generated automatically by Web Analyzer System (GTmetrix Style Report)</p>
+        <p>Generated automatically by Web Analyzer System</p>
     </div>
 
-    <!-- Informasi Target -->
-    <table class="w-full meta-table mb-4">
+    <!-- Tabel Informasi Target (Clean Tanpa Border) -->
+    <table class="meta-table" cellpadding="4" cellspacing="0">
         <tr>
-            <td width="60%"><strong>Domain Target:</strong> <span style="color: #1e40af;">{{ $scan->domain_name }}</span></td>
+            <td width="60%"><strong>Domain Target:</strong> <span style="color: #1e40af; font-weight: bold;">{{ $scan->domain_name }}</span></td>
             <td width="40%" align="right"><strong>Tanggal Analisis:</strong> {{ $scan->created_at->format('d M Y, H:i') }}</td>
         </tr>
         <tr>
@@ -104,27 +129,27 @@
 
     <div class="section-title">Ringkasan Utama (Performance & Security)</div>
 
-    <!-- Layout 2 Kolom menggunakan Tabel -->
-    <table class="card-table">
+    <!-- Layout Kartu Nilai (Grade & Security) -->
+    <table class="card-table" cellpadding="10" cellspacing="0">
         <tr>
-            <td width="50%" class="card" style="background-color: #eff6ff; border-color: #bfdbfe;">
-                <div style="font-size: 11px; color: #1e40af; font-weight: bold; text-transform: uppercase;">GTmetrix Grade</div>
+            <td width="50%" class="card" style="background-color: #eff6ff; border: 1px solid #93c5fd;">
+                <div style="font-size: 11px; color: #1e40af; font-weight: bold; text-transform: uppercase;">Grade</div>
                 <div class="grade-box {{ $gradeClass }}">{{ $scan->gtmetrix_grade ?? '-' }}</div>
-                <div style="font-size: 12px; color: #334155; margin-top: 5px;">
+                <div style="font-size: 11px; color: #334155;">
                     Performance: <strong>{{ $scan->performance_score }}%</strong> | Structure: <strong>{{ $structureScore }}%</strong>
                 </div>
             </td>
-            <td width="50%" class="card" style="background-color: #f0fdf4; border-color: #bbf7d0;">
-                <div style="font-size: 11px; color: #166534; font-weight: bold; text-transform: uppercase;">Status VirusTotal</div>
-                <div style="margin: 25px 0;">
+            <td width="50%" class="card" style="background-color: #f0fdf4; border: 1px solid #86efac;">
+                <div style="font-size: 11px; color: #166534; font-weight: bold; text-transform: uppercase;">Status Keamanan</div>
+                <div style="margin: 20px 0;">
                     @if($scan->security_status == 'clean')
-                        <span class="sec-clean"> AMAN / CLEAN </span>
+                        <span class="sec-clean">[ AMAN / CLEAN ]</span>
                     @else
-                        <span class="sec-danger"> BERBAHAYA </span>
+                        <span class="sec-danger">[ BERBAHAYA ]</span>
                     @endif
                 </div>
-                <div style="font-size: 12px; color: #334155;">
-                    Malicious Detections: <strong>{{ $scan->malicious_count }} flag(s)</strong>
+                <div style="font-size: 11px; color: #334155;">
+                    Malicious Detections: <strong>{{ $scan->malicious_count ?? 0 }} flag(s)</strong>
                 </div>
             </td>
         </tr>
@@ -132,49 +157,45 @@
 
     <div class="section-title">Metrik Web Vitals & Kecepatan</div>
 
-    <!-- Web Vitals Table -->
-    <table class="vitals-table mb-4">
+    <!-- Tabel Web Vitals (Standar Word Table) -->
+    <table class="word-table" cellpadding="8" cellspacing="0">
         <thead>
             <tr>
-                <th>Largest Contentful Paint (LCP)</th>
-                <th>Total Blocking Time (TBT)</th>
-                <th>Cumulative Layout Shift (CLS)</th>
+                <th style="text-align: center;">Largest Contentful Paint (LCP)</th>
+                <th style="text-align: center;">Total Blocking Time (TBT)</th>
+                <th style="text-align: center;">Cumulative Layout Shift (CLS)</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td style="color: #ef4444;">{{ $scan->lcp_value }}</td>
-                <td style="color: #f59e0b;">{{ $scan->tbt_value }}</td>
-                <td style="color: #10b981;">{{ $scan->cls_value }}</td>
+                <td class="vitals-td" style="color: #ef4444;">{{ $scan->lcp_value }}</td>
+                <td class="vitals-td" style="color: #f59e0b;">{{ $scan->tbt_value }}</td>
+                <td class="vitals-td" style="color: #10b981;">{{ $scan->cls_value }}</td>
+            </tr>
+            <tr style="background-color: #f8fafc;">
+                <td colspan="2" style="font-size: 11px;"><strong>First Contentful Paint:</strong> {{ $fcp }}</td>
+                <td style="font-size: 11px;"><strong>Speed Index:</strong> {{ $speedIndex }}</td>
             </tr>
         </tbody>
     </table>
 
-    <!-- Speed Timestamps (Bebas Emoji) -->
-    <table class="w-full" style="background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 10px; border-radius: 4px; font-size: 11px;">
-        <tr>
-            <td width="50%" align="center"><strong>First Contentful Paint:</strong> {{ $fcp }}</td>
-            <td width="50%" align="center"><strong>Speed Index:</strong> {{ $speedIndex }}</td>
-        </tr>
-    </table>
-
     <div class="section-title">Top Issues (Masalah Performa Utama)</div>
 
-    <!-- Top Issues Table -->
-    <table class="issues-table">
+    <!-- Tabel Top Issues (Standar Word Table) -->
+    <table class="word-table" cellpadding="8" cellspacing="0">
         <thead>
             <tr>
-                <th width="15%">Impact</th>
+                <th width="15%" style="text-align: center;">Impact</th>
                 <th width="60%">Temuan Audit / Rekomendasi</th>
-                <th width="25%" align="right">Nilai / Ukuran</th>
+                <th width="25%" style="text-align: right;">Nilai / Ukuran</th>
             </tr>
         </thead>
         <tbody>
             @forelse($topIssues as $issue)
                 <tr>
-                    <td><span class="badge {{ $issue['badge_class'] }}">{{ $issue['impact'] }}</span></td>
-                    <td style="font-weight: bold; color: #334155;">{{ $issue['title'] }}</td>
-                    <td align="right" style="color: #64748b;">{{ $issue['value'] }}</td>
+                    <td align="center"><span class="badge {{ $issue['badge_class'] }}">{{ $issue['impact'] }}</span></td>
+                    <td style="font-weight: bold; color: #1e293b;">{{ $issue['title'] }}</td>
+                    <td align="right" style="color: #475569;">{{ $issue['value'] }}</td>
                 </tr>
             @empty
                 <tr>
@@ -186,6 +207,25 @@
         </tbody>
     </table>
 
+    <!-- BARU: SECTION KESIMPULAN & REKOMENDASI (SUMMARY) -->
+    <div class="section-title">Kesimpulan & Rekomendasi Analisis</div>
+
+    <table class="summary-table" cellpadding="10" cellspacing="0">
+        <tr>
+            <td>
+                <div class="summary-title">[ 1. Evaluasi Keamanan Web ]</div>
+                <div style="margin-bottom: 10px;">{{ $secSummary }}</div>
+
+                <div class="summary-title">[ 2. Evaluasi Performa & Struktur ]</div>
+                <div style="margin-bottom: 10px;">{{ $perfSummary }}</div>
+
+                <div class="summary-title">[ 3. Rekomendasi Tindakan ]</div>
+                <div>{{ $recSummary }}</div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Footer -->
     <div class="footer">
         Dokumen ini dibuat secara otomatis dan sah sebagai hasil pengujian keamanan dan performa web.<br>
         © {{ date('Y') }} Web Analyzer System - Internal IT Project.

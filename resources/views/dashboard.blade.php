@@ -9,10 +9,24 @@
 <body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-6">
 
     <div class="max-w-2xl w-full bg-white rounded-xl shadow-lg p-8">
+        
+        <!-- TAMBAHAN: Header User Info & Logout -->
+        <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
+            <span class="text-sm text-gray-600">
+                Halo, <strong class="text-blue-600">{{ auth()->user()->name ?? 'Admin' }}</strong>
+            </span>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="text-sm text-red-500 hover:text-red-700 font-semibold hover:underline">
+                    Keluar (Logout)
+                </button>
+            </form>
+        </div>
+
         <h1 class="text-3xl font-bold text-center text-blue-600 mb-2">Web Analyzer</h1>
         <p class="text-center text-gray-500 mb-6">Masukkan URL website untuk menganalisis Performa & Keamanan</p>
 
-        <!-- Form Input (Ditambahkan ID analyzeForm) -->
+        <!-- Form Input -->
         <form id="analyzeForm" action="{{ route('scan.analyze') }}" method="POST" class="space-y-4">
             @csrf
             <div>
@@ -23,12 +37,11 @@
                 @enderror
             </div>
             
-            <!-- Tombol Submit (Ditambahkan ID dan Spinner SVG) -->
+            <!-- Tombol Submit dengan Spinner -->
             <button type="submit" id="submitBtn" 
                     class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg shadow transition duration-200 flex items-center justify-center space-x-2">
                 <span id="btnIcon">🔍</span>
                 
-                <!-- Spinner Loading (Sembunyi secara default) -->
                 <svg id="btnSpinner" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -44,7 +57,6 @@
             <ul class="divide-y divide-gray-200">
                 @forelse($scans as $scan)
                     @php
-                        // Pewarnaan Badge Grade di Riwayat
                         $badgeColors = [
                             'A' => 'bg-emerald-100 text-emerald-800 border border-emerald-300',
                             'B' => 'bg-blue-100 text-blue-800 border border-blue-300',
@@ -70,7 +82,6 @@
                         </div>
                     </li>
                 @empty
-                    <!-- Diperbaiki: Dibungkus dengan <li> agar valid sesuai standar W3C -->
                     <li class="py-6 text-center">
                         <p class="text-sm text-gray-400">Belum ada analisis yang dilakukan.</p>
                     </li>
@@ -87,16 +98,13 @@
             const spinner = document.getElementById('btnSpinner');
             const text = document.getElementById('btnText');
 
-            // Nonaktifkan tombol
             btn.disabled = true;
             btn.classList.add('opacity-75', 'cursor-not-allowed');
             btn.classList.remove('hover:bg-blue-700');
 
-            // Ubah ikon ke spinner loading
             icon.classList.add('hidden');
             spinner.classList.remove('hidden');
 
-            // Ubah teks tombol
             text.innerText = 'Sedang Menganalisis...';
         });
     </script>
