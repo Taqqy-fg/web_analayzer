@@ -40,8 +40,8 @@ class AnalyzerService
             ];
 
             // Opsional: Gunakan Google API Key jika ada di file .env
-            if (env('PAGESPEED_API_KEY')) {
-                $params['key'] = env('PAGESPEED_API_KEY');
+            if (config('services.pagespeed.api_key')) {
+                $params['key'] = config('services.pagespeed.api_key');
             }
 
             // Menembak API dengan User-Agent agar tidak dianggap bot oleh Google
@@ -49,7 +49,7 @@ class AnalyzerService
                 ->withHeaders([
                     'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
                 ])
-                ->timeout(60)
+                ->timeout(25)
                 ->get('https://www.googleapis.com/pagespeedonline/v5/runPagespeed', $params);
 
             if ($response->successful()) {
@@ -81,13 +81,13 @@ class AnalyzerService
     private function fetchVirusTotal($domain)
     {
         try {
-            $apiKey = env('VIRUSTOTAL_API_KEY');
+            $apiKey = config('services.virustotal.api_key');
             
             if (!$apiKey) return ['status' => 'unknown', 'malicious_count' => 0, 'raw' => null];
 
             $response = Http::withoutVerifying()
                 ->withHeaders(['x-apikey' => $apiKey])
-                ->timeout(30)
+                ->timeout(15)
                 ->get("https://www.virustotal.com/api/v3/domains/{$domain}");
 
             if ($response->successful()) {

@@ -9,6 +9,9 @@ Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+// Route Proses Analisis via AJAX (tanpa auth biar fetch() jalan di hosting)
+Route::get('/scan/{id}/process', [AnalyzerController::class, 'process'])->name('scan.process');
+
 // --- ROUTES APPS (Harus Login / Protected by Middleware Auth) ---
 Route::middleware(['auth'])->group(function () {
     // Route Halaman Utama (Dashboard)

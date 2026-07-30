@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'pagespeed' => [
+        'api_key' => env('PAGESPEED_API_KEY'),
+    ],
+
+    'virustotal' => [
+        'api_key' => env('VIRUSTOTAL_API_KEY'),
+    ],
+
 ];

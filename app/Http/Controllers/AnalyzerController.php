@@ -34,10 +34,51 @@ class AnalyzerController extends Controller
         ]);
 
         $targetUrl = $request->input('url');
-        $analysisData = $this->analyzerService->analyzeUrl($targetUrl);
-        $scan = ScanResult::create($analysisData);
+        $domain = parse_url($targetUrl, PHP_URL_HOST);
+        $domain = preg_replace('/^www\./', '', $domain);
 
-        return redirect()->route('scan.show', $scan->id)->with('success', 'Analisis berhasil dilakukan!');
+        $scan = ScanResult::create([
+            'target_url' => $targetUrl,
+            'domain_name' => $domain,
+            'gtmetrix_grade' => '-',
+            'performance_score' => 0,
+            'lcp_value' => '-',
+            'tbt_value' => '-',
+            'cls_value' => '-',
+            'security_status' => 'scanning',
+            'malicious_count' => 0,
+        ]);
+
+        return redirect()->route('scan.show', $scan->id);
+    }
+
+    // Proses analisis via AJAX (dipanggil dari halaman detail)
+    public function process($id)
+    {
+        set_time_limit(120);
+        $scan = ScanResult::findOrFail($id);
+
+        if ($scan->security_status !== 'scanning') {
+            return response()->json(['status' => 'done']);
+        }
+
+        $analysisData = $this->analyzerService->analyzeUrl($scan->target_url);
+
+        if (($analysisData['performance_score'] ?? 0) > 0) {
+            $scan->update($analysisData);
+        } elseif ($scan->created_at->diffInMinutes(now()) >= 2) {
+            $scan->update([
+                'gtmetrix_grade' => '-',
+                'performance_score' => 0,
+                'lcp_value' => '-',
+                'tbt_value' => '-',
+                'cls_value' => '-',
+                'security_status' => 'error',
+                'malicious_count' => 0,
+            ]);
+        }
+
+        return response()->json(['status' => 'done']);
     }
 
     // Menampilkan halaman detail hasil scan
