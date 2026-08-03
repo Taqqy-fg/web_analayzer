@@ -18,7 +18,7 @@
         /* Section Title */
         .section-title { font-size: 13px; font-weight: bold; color: #1e40af; border-bottom: 2px solid #1e40af; padding-bottom: 5px; margin-top: 20px; margin-bottom: 10px; text-transform: uppercase; }
         
-        /* Tabel Informasi Tanpa Border (Clean Layout) */
+        /* Tabel Informasi Tanpa Border */
         .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
         .meta-table td { padding: 6px 4px; font-size: 12px; color: #334155; }
         
@@ -33,7 +33,7 @@
         .sec-clean { color: #10b981; font-weight: bold; font-size: 16px; }
         .sec-danger { color: #ef4444; font-weight: bold; font-size: 16px; }
         
-        /* Tabel Standar Bawaan Word (Solid Crisp Borders) */
+        /* Tabel Data / Word-style */
         .word-table { width: 100%; border-collapse: collapse; border: 1px solid #94a3b8; margin-bottom: 15px; }
         .word-table th { background-color: #f1f5f9; color: #1e293b; font-size: 11px; font-weight: bold; text-transform: uppercase; border: 1px solid #94a3b8; padding: 8px 10px; text-align: left; }
         .word-table td { border: 1px solid #cbd5e1; padding: 8px 10px; font-size: 11px; color: #334155; }
@@ -46,11 +46,11 @@
         .bg-high { background-color: #ef4444; }
         .bg-med { background-color: #f59e0b; }
         
-        /* Tabel Kesimpulan / Summary Box */
-        .summary-table { width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; background-color: #f8fafc; margin-top: 5px; }
-        .summary-table td { padding: 12px 14px; font-size: 11px; color: #334155; line-height: 1.6; border: 1px solid #cbd5e1; }
-        .summary-title { font-weight: bold; color: #1e293b; font-size: 12px; margin-bottom: 4px; }
-        
+        /* Analisis Naratif & List Rekomendasi (Gaya Baru) */
+        .analisis-text p { font-size: 11px; color: #334155; line-height: 1.6; text-align: justify; margin-top: 0; margin-bottom: 8px; }
+        .rekomendasi-list { font-size: 11px; color: #334155; line-height: 1.6; margin-top: 0; padding-left: 0; list-style-position: inside; }
+        .rekomendasi-list li { margin-bottom: 4px; }
+
         /* Footer */
         .footer { margin-top: 25px; text-align: center; font-size: 10px; color: #64748b; border-top: 1px solid #cbd5e1; padding-top: 10px; }
     </style>
@@ -58,6 +58,7 @@
 <body>
 
     @php
+        // Ambil Data Metrik
         $lh = json_decode($scan->raw_json_lighthouse, true);
         $audits = $lh['lighthouseResult']['audits'] ?? [];
         $categories = $lh['lighthouseResult']['categories'] ?? [];
@@ -67,46 +68,63 @@
         $speedIndex = $audits['speed-index']['displayValue'] ?? '-';
         $totalSize = $audits['total-byte-weight']['displayValue'] ?? 'N/A';
         
+        // Loop Masalah / Issues
         $topIssues = [];
+        $highIssuesCount = 0;
+        
         if (!empty($audits)) {
             foreach ($audits as $key => $audit) {
                 if (isset($audit['score']) && $audit['score'] !== null && $audit['score'] < 0.9 && isset($audit['title']) && isset($audit['displayValue'])) {
                     if (!in_array($key, ['first-contentful-paint', 'largest-contentful-paint', 'cumulative-layout-shift', 'total-blocking-time', 'interactive', 'speed-index'])) {
+                        $isHigh = $audit['score'] < 0.5;
+                        if($isHigh) $highIssuesCount++;
+                        
                         $topIssues[] = [
                             'title' => $audit['title'],
                             'value' => $audit['displayValue'],
                             'score' => $audit['score'],
-                            'impact' => $audit['score'] < 0.5 ? 'HIGH' : 'MED-LOW',
-                            'badge_class' => $audit['score'] < 0.5 ? 'bg-high' : 'bg-med'
+                            'impact' => $isHigh ? 'HIGH' : 'MED-LOW',
+                            'badge_class' => $isHigh ? 'bg-high' : 'bg-med'
                         ];
                     }
                 }
             }
         }
-        $topIssues = array_slice($topIssues, 0, 5);
+        $topIssuesArray = array_slice($topIssues, 0, 5); // Simpan top 5 untuk tabel
         
         $gradeClass = 'grade-' . ($scan->gtmetrix_grade ?? 'F');
+        $grade = $scan->gtmetrix_grade ?? '-';
+        $score = $scan->performance_score ?? 0;
 
-        // --- LOGIKA KESIMPULAN OTOMATIS (SUMMARY) ---
-        // 1. Status Keamanan
-        if ($scan->security_status == 'clean') {
-            $secSummary = "Website terverifikasi AMAN dari ancaman malware dan phising berdasarkan pemindaian VirusTotal.";
-        } else {
-            $secSummary = "PERINGATAN KEAMANAN: Website terdeteksi BERBAHAYA atau memiliki indikasi aktivitas mencurigakan (" . ($scan->malicious_count ?? 0) . " deteksi). Segera lakukan audit keamanan mendalam.";
+        // --- LOGIKA GAYA BARU: ANALISIS HASIL AUDIT ---
+        $kategoriPerf = $score >= 80 ? 'Sangat Baik' : ($score >= 50 ? 'Cukup' : 'Kurang');
+        $descPerf = $score >= 80 
+            ? 'sangat responsif, sehingga kecepatan dan pengalaman pengguna sudah sangat optimal.' 
+            : ($score >= 50 
+                ? 'cukup, tetapi beberapa aspek masih perlu ditingkatkan agar kecepatan dan pengalaman pengguna menjadi lebih baik.' 
+                : 'lambat, sehingga membutuhkan optimasi menyeluruh agar kecepatan dan pengalaman pengguna menjadi lebih baik.');
+        
+        // --- LOGIKA GAYA BARU: REKOMENDASI PERBAIKAN ---
+        $rekomendasi = [];
+        if ($scan->security_status != 'clean') {
+            $rekomendasi[] = "Segera lakukan audit keamanan mendalam karena terdeteksi " . $scan->malicious_count . " indikasi berbahaya pada domain/URL target.";
         }
-
-        // 2. Status Performa & Rekomendasi
-        $perfScore = $scan->performance_score ?? 0;
-        if ($perfScore >= 80 && in_array($scan->gtmetrix_grade, ['A', 'B'])) {
-            $perfSummary = "Performa website secara keseluruhan SANGAT BAIK (Grade " . ($scan->gtmetrix_grade ?? '-') . " / Skor " . $perfScore . "%). Waktu muat halaman cepat dan memenuhi standar kenyamanan pengguna.";
-            $recSummary = "Pertahankan konfigurasi server dan teknik kompresi aset saat ini. Lakukan pemantauan rutin untuk menjaga stabilitas kecepatan halaman.";
-        } elseif ($perfScore >= 50) {
-            $perfSummary = "Performa website berada pada tingkat CUKUP / SEDANG (Grade " . ($scan->gtmetrix_grade ?? '-') . " / Skor " . $perfScore . "%), namun masih terdapat penundaan muat (latency) yang dapat mempengaruhi kenyamanan pengunjung.";
-            $recSummary = "Disarankan untuk memprioritaskan perbaikan pada daftar 'Top Issues' di atas, khususnya optimasi ukuran aset gambar, pengurangan skrip JavaScript yang tidak terpakai, dan peningkatan waktu respons server.";
-        } else {
-            $perfSummary = "Performa website tergolong KURANG OPTIMAL / LAMBAT (Grade " . ($scan->gtmetrix_grade ?? '-') . " / Skor " . $perfScore . "%). Halaman membutuhkan waktu yang signifikan untuk dimuat sepenuhnya.";
-            $recSummary = "Dibutuhkan optimasi menyeluruh (revamp performa), mencakup kompresi file media, penataan ulang skrip JavaScript/CSS, penerapan caching modern/CDN, serta evaluasi kapabilitas hosting/server.";
+        
+        // Ambil dari Top Issues jika ada
+        foreach(array_slice($topIssues, 0, 3) as $issue) {
+            $rekomendasi[] = "Optimalkan bagian berikut: " . $issue['title'] . " untuk menghemat " . $issue['value'] . ".";
         }
+        
+        // Tambahan standar jika rekomendasi masih sedikit
+        if (count($rekomendasi) < 3) {
+            $rekomendasi[] = "Aktifkan kompresi Gzip, Brotli, atau Zstandard untuk mengurangi ukuran data yang dikirim server.";
+            $rekomendasi[] = "Gunakan format gambar modern (WebP/AVIF) dan pastikan ukurannya efisien.";
+            if ($score < 70) {
+                $rekomendasi[] = "Evaluasi skrip pihak ketiga dan JavaScript yang membebani eksekusi main-thread pada browser.";
+            }
+        }
+        // Batasi 4 rekomendasi maksimal agar rapi
+        $rekomendasi = array_slice($rekomendasi, 0, 4);
     @endphp
 
     <!-- Header Laporan -->
@@ -115,7 +133,7 @@
         <p>Generated automatically by Web Analyzer System</p>
     </div>
 
-    <!-- Tabel Informasi Target (Clean Tanpa Border) -->
+    <!-- Tabel Informasi Target -->
     <table class="meta-table" cellpadding="4" cellspacing="0">
         <tr>
             <td width="60%"><strong>Domain Target:</strong> <span style="color: #1e40af; font-weight: bold;">{{ $scan->domain_name }}</span></td>
@@ -157,7 +175,7 @@
 
     <div class="section-title">Metrik Web Vitals & Kecepatan</div>
 
-    <!-- Tabel Web Vitals (Standar Word Table) -->
+    <!-- Tabel Web Vitals -->
     <table class="word-table" cellpadding="8" cellspacing="0">
         <thead>
             <tr>
@@ -181,7 +199,7 @@
 
     <div class="section-title">Top Issues (Masalah Performa Utama)</div>
 
-    <!-- Tabel Top Issues (Standar Word Table) -->
+    <!-- Tabel Top Issues -->
     <table class="word-table" cellpadding="8" cellspacing="0">
         <thead>
             <tr>
@@ -191,7 +209,7 @@
             </tr>
         </thead>
         <tbody>
-            @forelse($topIssues as $issue)
+            @forelse($topIssuesArray as $issue)
                 <tr>
                     <td align="center"><span class="badge {{ $issue['badge_class'] }}">{{ $issue['impact'] }}</span></td>
                     <td style="font-weight: bold; color: #1e293b;">{{ $issue['title'] }}</td>
@@ -207,28 +225,28 @@
         </tbody>
     </table>
 
-    <!-- BARU: SECTION KESIMPULAN & REKOMENDASI (SUMMARY) -->
-    <div class="section-title">Kesimpulan & Rekomendasi Analisis</div>
+    <!-- ANALISIS HASIL AUDIT (Gaya Baru) -->
+    <div class="section-title">Analisis Hasil Audit</div>
+    <div class="analisis-text">
+        <p>Website <strong>{{ $scan->domain_name }}</strong> memperoleh Performance Score <strong>{{ $score }}/100</strong> dengan kategori <strong>{{ $kategoriPerf }}</strong>. Website memiliki performa yang {{ $descPerf }}</p>
+        
+        <p>Pengujian ini mencakup metrik Performance, Structure, Core Web Vitals, dan pemeriksaan keamanan menggunakan VirusTotal untuk menilai kecepatan interaksi halaman, penerapan standar web, kesiapan performa, serta perlindungan terhadap pengunjung dari ancaman berbahaya.</p>
+        
+        <p>Pada aspek keamanan, website terverifikasi <strong>{{ $scan->security_status == 'clean' ? 'AMAN' : 'BERBAHAYA' }}</strong>. Temuan pada bagian Top Issues dapat dijadikan tolok ukur utama sebagai prioritas perbaikan performa sistem kedepannya.</p>
+    </div>
 
-    <table class="summary-table" cellpadding="10" cellspacing="0">
-        <tr>
-            <td>
-                <div class="summary-title">[ 1. Evaluasi Keamanan Web ]</div>
-                <div style="margin-bottom: 10px;">{{ $secSummary }}</div>
-
-                <div class="summary-title">[ 2. Evaluasi Performa & Struktur ]</div>
-                <div style="margin-bottom: 10px;">{{ $perfSummary }}</div>
-
-                <div class="summary-title">[ 3. Rekomendasi Tindakan ]</div>
-                <div>{{ $recSummary }}</div>
-            </td>
-        </tr>
-    </table>
+    <!-- REKOMENDASI PERBAIKAN (Gaya Baru) -->
+    <div class="section-title">Rekomendasi Perbaikan</div>
+    <ol class="rekomendasi-list">
+        @foreach($rekomendasi as $rec)
+            <li>{{ $rec }}</li>
+        @endforeach
+    </ol>
 
     <!-- Footer -->
     <div class="footer">
-        Dokumen ini dibuat secara otomatis dan sah sebagai hasil pengujian keamanan dan performa web.<br>
-        © {{ date('Y') }} Web Analyzer System - Internal IT Project.
+        Dokumen ini dibuat otomatis berdasarkan hasil pengujian performa, Web Vitals, dan konfigurasi keamanan VirusTotal.<br>
+        © {{ date('Y') }} Web Analyzer System - Internal Project.
     </div>
 
 </body>
