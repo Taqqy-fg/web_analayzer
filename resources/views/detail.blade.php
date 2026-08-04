@@ -83,7 +83,7 @@
             <!-- GTmetrix Style Card -->
             <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
                 <div>
-                    <h2 class="text-xs font-bold tracking-wider text-slate-400 uppercase">GTmetrix Grade</h2>
+                    <h2 class="text-xs font-bold tracking-wider text-slate-400 uppercase">Grade</h2>
                     <div class="mt-4 flex items-center gap-6">
                         <div class="text-5xl font-extrabold px-6 py-4 rounded-xl border {{ $gradeColor }} flex items-center justify-center shadow-inner">
                             {{ $scan->gtmetrix_grade ?? '-' }}
@@ -100,7 +100,7 @@
             <!-- VirusTotal Security Card -->
             <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
                 <div>
-                    <h2 class="text-xs font-bold tracking-wider text-slate-400 uppercase">Status Keamanan (VirusTotal)</h2>
+                    <h2 class="text-xs font-bold tracking-wider text-slate-400 uppercase">Status Keamanan</h2>
                     <div class="mt-4 flex items-center gap-4">
                         @if($scan->security_status == 'clean')
                             <div class="p-3 bg-emerald-100 text-emerald-600 rounded-full">
